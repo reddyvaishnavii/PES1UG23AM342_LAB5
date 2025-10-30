@@ -1,17 +1,23 @@
 PES1UG23AM342_LAB5
-Known Issues Table
-Issue	Type	Line(s)	Description	Fix Approach
-Mutable default argument	Bug	8	logs=[] shared across multiple calls	Changed default to None and initialized inside the function
-Missing docstrings	Style	1, 8, 14, 22, 25, 31, 36, 41, 48	Module and function docstrings missing	Added short, meaningful docstrings for each function
-Naming convention	Style	8, 14, 22, 25, 31, 36, 41	Function names like addItem, removeItem not in snake_case	Renamed to add_item, remove_item, etc.
-Insecure use of eval()	Security	59	eval() used for parsing, unsafe for user input	Removed or replaced with ast.literal_eval()
-Bare except	Bug	19	Used except: without specifying type	Replaced with except Exception as e: or specific error types
-Global variable usage	Code smell	27	global keyword used to access shared state	Refactored to pass variables as function parameters
-Unused import	Style	2	import logging not used anywhere	Removed unused import
-String formatting	Style	12	Used old % formatting	Converted to modern f-string syntax
-File handling	Bug	26, 32	Used open() without with block or encoding	Used with open(..., encoding="utf-8") as f: for safety
-Formatting / Blank lines	Style	Multiple	Missing blank lines before/after functions	Added blank lines to comply with PEP8
-Reflection
+
+---
+
+## 🧾 Known Issues Table
+
+| Issue Type               | Line(s)                  | Description                                      | Fix Approach |
+|---------------------------|--------------------------|--------------------------------------------------|---------------|
+| Mutable default argument  | 8                        | `logs=[]` shared across multiple calls           | Changed default to `None` and initialized inside the function |
+| Missing docstrings        | 1, 8, 14, 22, 25, 31, 36, 41, 48 | Module and function docstrings missing | Added short, meaningful docstrings for each function |
+| Naming convention         | 8, 14, 22, 25, 31, 36, 41 | Function names like `addItem`, `removeItem` not in snake_case | Renamed to `add_item`, `remove_item`, etc. |
+| Insecure use of eval()    | 59                       | `eval()` used for parsing, unsafe for user input | Replaced with `ast.literal_eval()` |
+| Bare except               | 19                       | Used `except:` without specifying type           | Replaced with `except Exception as e:` or specific error types |
+| Global variable usage     | 27                       | `global` keyword used to access shared state     | Refactored to pass variables as function parameters |
+| Unused import             | 2                        | `import logging` not used anywhere               | Removed unused import |
+| String formatting         | 12                       | Used old `%` formatting                          | Converted to modern f-string syntax |
+| File handling             | 26, 32                   | Used `open()` without `with` block or encoding   | Used `with open(..., encoding="utf-8") as f:` |
+| Formatting / Blank lines  | Multiple                 | Missing blank lines before/after functions       | Added blank lines to comply with PEP8 |
+
+
 1. Which issues were the easiest to fix, and which were the hardest? Why?
 
 Easiest fixes:
